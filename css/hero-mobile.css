@@ -142,3 +142,45 @@
 }
 
 .tourney-home { --hero-marquee-height: 0px; }
+
+/* Keep the homepage phone in layout flow. Its tilt and floating motion fit
+   inside this reserved space instead of covering the download section. */
+#home-hero > .container {
+    max-height: none;
+    gap: clamp(1rem, 3vw, 3rem);
+    padding-bottom: 2rem;
+}
+#home-hero .hero-right {
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    justify-content: center !important;
+}
+#home-hero .hero-phones {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 1.5rem 1rem;
+}
+#home-hero .hero-device-float {
+    position: relative;
+    inset: auto !important;
+    height: clamp(360px, 48vw, 520px) !important;
+    margin: 0 !important;
+    flex: 0 0 auto;
+}
+@media (max-width: 768px) {
+    #home-hero .hero-right {
+        flex: none;
+        height: auto !important;
+        margin: 0 !important;
+    }
+    #home-hero .hero-device-float {
+        height: clamp(340px, 105vw, 460px) !important;
+        transform: none !important;
+    }
+    #home-hero .hero-phones { padding: 0.5rem 1rem 1.5rem; }
+}
